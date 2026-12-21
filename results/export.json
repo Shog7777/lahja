@@ -1,0 +1,20 @@
+{
+ "msa": {
+  "sample": 1000,
+  "int8_accuracy": 0.907,
+  "original_accuracy": 0.907
+ },
+ "saudi": {
+  "sample": 1000,
+  "int8_accuracy": 0.827,
+  "original_accuracy": 0.825
+ },
+ "cpu_ms_per_message": {
+  "median": 12.1,
+  "p95": 24.5
+ },
+ "size_mb": {
+  "full": 437,
+  "int8": 110
+ }
+}

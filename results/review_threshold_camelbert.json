@@ -1,0 +1,120 @@
+{
+ "model": "camelbert",
+ "threshold": 0.92,
+ "target_on_validation": 0.97,
+ "splits": {
+  "moroccan": {
+   "answered_automatically": 0.4958,
+   "accuracy_when_automatic": 0.9476,
+   "accuracy_overall": 0.7177
+  },
+  "msa": {
+   "answered_automatically": 0.7748,
+   "accuracy_when_automatic": 0.9754,
+   "accuracy_overall": 0.9065
+  },
+  "palestinian": {
+   "answered_automatically": 0.729,
+   "accuracy_when_automatic": 0.9733,
+   "accuracy_overall": 0.8888
+  },
+  "saudi": {
+   "answered_automatically": 0.6198,
+   "accuracy_when_automatic": 0.9488,
+   "accuracy_overall": 0.8156
+  },
+  "tunisian": {
+   "answered_automatically": 0.2503,
+   "accuracy_when_automatic": 0.8711,
+   "accuracy_overall": 0.4983
+  },
+  "val": {
+   "answered_automatically": 0.7691,
+   "accuracy_when_automatic": 0.9701,
+   "accuracy_overall": 0.8914
+  }
+ },
+ "confusions": {
+  "moroccan": [
+   {
+    "true": "تغيير رمز التعريف الشخصي",
+    "predicted": "نسيان رمز المرور",
+    "count": 24
+   },
+   {
+    "true": "الحصول على بطاقة افتراضية يمكن التخلص منها",
+    "predicted": "حدود البطاقة التي يمكن التخلص منها",
+    "count": 19
+   },
+   {
+    "true": "عادت تعبئة الرصيد",
+    "predicted": "فشل التعبئة",
+    "count": 13
+   },
+   {
+    "true": "إعادة الشحن عن طريق رسوم التحويل المصرفي",
+    "predicted": "تحصيل رسوم التحويل",
+    "count": 13
+   },
+   {
+    "true": "إرجاع الدفع بالبطاقة؟",
+    "predicted": "استرداد الأموال غير مرئي",
+    "count": 8
+   }
+  ],
+  "saudi": [
+   {
+    "true": "تغيير رمز التعريف الشخصي",
+    "predicted": "نسيان رمز المرور",
+    "count": 30
+   },
+   {
+    "true": "الحصول على بطاقة افتراضية يمكن التخلص منها",
+    "predicted": "حدود البطاقة التي يمكن التخلص منها",
+    "count": 21
+   },
+   {
+    "true": "رمز التعريف الشخصي محظور",
+    "predicted": "نسيان رمز المرور",
+    "count": 13
+   },
+   {
+    "true": "الحصول على بطاقة فعلية",
+    "predicted": "تحقق من هويتي",
+    "count": 10
+   },
+   {
+    "true": "لم يتم تحديث الرصيد بعد التحويل المصرفي",
+    "predicted": "لم يستلم المستلم التحويل",
+    "count": 8
+   }
+  ],
+  "tunisian": [
+   {
+    "true": "البطاقات والعملات المدعومة",
+    "predicted": "دعم العملات الورقية",
+    "count": 18
+   },
+   {
+    "true": "سعر الصرف",
+    "predicted": "رسوم الصرف",
+    "count": 18
+   },
+   {
+    "true": "رمز التعريف الشخصي محظور",
+    "predicted": "نسيان رمز المرور",
+    "count": 17
+   },
+   {
+    "true": "حدود التعبئة",
+    "predicted": "تعبئة تلقائية",
+    "count": 14
+   },
+   {
+    "true": "عدم التلامس لا يعمل",
+    "predicted": "آبل باي أو جوجل باي",
+    "count": 12
+   }
+  ]
+ }
+}

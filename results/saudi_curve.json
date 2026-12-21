@@ -1,0 +1,141 @@
+{
+ "held_out": 1386,
+ "pool": 1604,
+ "dropped_as_too_similar": 60,
+ "runs": [
+  {
+   "setting": "0",
+   "saudi_messages": 0,
+   "seed": 0,
+   "saudi": 0.8225
+  },
+  {
+   "setting": "2",
+   "saudi_messages": 154,
+   "seed": 0,
+   "saudi": 0.8348
+  },
+  {
+   "setting": "2",
+   "saudi_messages": 154,
+   "seed": 1,
+   "saudi": 0.829
+  },
+  {
+   "setting": "2",
+   "saudi_messages": 154,
+   "seed": 2,
+   "saudi": 0.8189
+  },
+  {
+   "setting": "5",
+   "saudi_messages": 385,
+   "seed": 0,
+   "saudi": 0.8499
+  },
+  {
+   "setting": "5",
+   "saudi_messages": 385,
+   "seed": 1,
+   "saudi": 0.8478
+  },
+  {
+   "setting": "5",
+   "saudi_messages": 385,
+   "seed": 2,
+   "saudi": 0.8456
+  },
+  {
+   "setting": "10",
+   "saudi_messages": 770,
+   "seed": 0,
+   "saudi": 0.8521
+  },
+  {
+   "setting": "10",
+   "saudi_messages": 770,
+   "seed": 1,
+   "saudi": 0.8434
+  },
+  {
+   "setting": "10",
+   "saudi_messages": 770,
+   "seed": 2,
+   "saudi": 0.8499
+  },
+  {
+   "setting": "20",
+   "saudi_messages": 1518,
+   "seed": 0,
+   "saudi": 0.8687
+  },
+  {
+   "setting": "20",
+   "saudi_messages": 1518,
+   "seed": 1,
+   "saudi": 0.8651
+  },
+  {
+   "setting": "20",
+   "saudi_messages": 1518,
+   "seed": 2,
+   "saudi": 0.8651
+  },
+  {
+   "setting": "control",
+   "saudi_messages": 0,
+   "seed": 0,
+   "saudi": 0.8232
+  },
+  {
+   "setting": "control",
+   "saudi_messages": 0,
+   "seed": 1,
+   "saudi": 0.8247
+  },
+  {
+   "setting": "control",
+   "saudi_messages": 0,
+   "seed": 2,
+   "saudi": 0.8276
+  }
+ ],
+ "summary": {
+  "0": {
+   "saudi_messages": 0,
+   "accuracy": 0.8225,
+   "lowest": 0.8225,
+   "highest": 0.8225
+  },
+  "10": {
+   "saudi_messages": 770,
+   "accuracy": 0.8485,
+   "lowest": 0.8434,
+   "highest": 0.8521
+  },
+  "2": {
+   "saudi_messages": 154,
+   "accuracy": 0.8276,
+   "lowest": 0.8189,
+   "highest": 0.8348
+  },
+  "20": {
+   "saudi_messages": 1518,
+   "accuracy": 0.8663,
+   "lowest": 0.8651,
+   "highest": 0.8687
+  },
+  "5": {
+   "saudi_messages": 385,
+   "accuracy": 0.8478,
+   "lowest": 0.8456,
+   "highest": 0.8499
+  },
+  "control": {
+   "saudi_messages": 0,
+   "accuracy": 0.8252,
+   "lowest": 0.8232,
+   "highest": 0.8276
+  }
+ }
+}

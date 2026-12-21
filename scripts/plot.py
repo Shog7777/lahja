@@ -34,30 +34,31 @@ def style(ax) -> None:
     ax.set_axisbelow(True)
 
 
+def tests_of(key: str) -> dict:
+    """Test scores; for CAMeLBERT the mean of its three seeds."""
+    tests = load(key)["tests"]
+    if key == "camelbert":
+        runs = [tests, *(load(f"camelbert-seed{i}")["tests"] for i in (1, 2))]
+        tests = {t: tests[t] | {"accuracy": sum(r[t]["accuracy"] for r in runs) / 3} for t in tests}
+        for t in NAMES:
+            print(f"  seeds, {t}: " + ", ".join(f"{100 * r[t]['accuracy']:.1f}" for r in runs))
+    return tests
+
+
 def bars() -> None:
     fig, ax = plt.subplots(figsize=(10, 4.8), dpi=160)
     width = 0.2
-    print("| Model | " + " | ".join(NAMES.values()) + " |\n|---|" + "---|" * len(NAMES))
+    table = []
     for i, (key, (label, color)) in enumerate(MODELS.items()):
-        tests = load(key)["tests"]
+        tests = tests_of(key)
         acc = [100 * tests[t]["accuracy"] for t in NAMES]
-        err = [
-            [a - 100 * tests[t]["accuracy_95"][0] for a, t in zip(acc, NAMES, strict=True)],
-            [100 * tests[t]["accuracy_95"][1] - a for a, t in zip(acc, NAMES, strict=True)],
-        ]
         x = [n + (i - 1.5) * width for n in range(len(NAMES))]
-        ax.bar(
-            x,
-            acc,
-            width * 0.92,
-            color=color,
-            label=label,
-            yerr=err,
-            error_kw={"lw": 0.8, "ecolor": "#44403c"},
-        )
+        ax.bar(x, acc, width * 0.92, color=color, label=label)
         for xi, a in zip(x, acc, strict=True):
-            ax.text(xi, 2, f"{a:.0f}", ha="center", fontsize=8, color="white" if i > 1 else "#1c1917")
-        print(f"| {label} | " + " | ".join(f"{a:.1f}" for a in acc) + " |")
+            ax.text(xi, a + 1, f"{a:.0f}", ha="center", fontsize=8.5, color="#44403c")
+        table.append(f"| {label} | " + " | ".join(f"{a:.1f}" for a in acc) + " |")
+    print("| Accuracy, % | " + " | ".join(NAMES.values()) + " |\n|---|" + "---|" * len(NAMES))
+    print("\n".join(table))
     ax.set_xticks(range(len(NAMES)), [f"{v}\n{'not in training' if k in data.UNSEEN else 'in training'}" for k, v in NAMES.items()])  # fmt: skip
     ax.set_ylabel("Accuracy, %")
     ax.set_ylim(0, 100)
@@ -69,16 +70,29 @@ def bars() -> None:
 
 def curve() -> None:
     s = load("saudi_curve")["summary"]
+    shots = sorted(int(k) for k in s if k.isdigit())
+    acc = [100 * s[str(k)]["accuracy"] for k in shots]
     fig, ax = plt.subplots(figsize=(7.5, 4.2), dpi=160)
-    x = [r["per_intent"] for r in s]
-    for key, color in (("msa", "#a8a29e"), ("palestinian", "#5b8fb9"), ("saudi", "#0f5c57")):
-        y = [100 * r[key] for r in s]
-        ax.plot(x, y, color=color, marker="o", lw=2)
-        ax.annotate(NAMES[key], (x[-1], y[-1]), xytext=(8, -3), textcoords="offset points", color=color)
-    ax.set_xticks(x)
-    ax.set_xlim(-0.5, max(x) * 1.18)
+    ax.fill_between(
+        shots,
+        [100 * s[str(k)]["lowest"] for k in shots],
+        [100 * s[str(k)]["highest"] for k in shots],
+        color="#0f5c57",
+        alpha=0.15,
+        lw=0,
+    )
+    ax.plot(shots, acc, color="#0f5c57", marker="o", lw=2)
+    for x, y in zip(shots, acc, strict=True):
+        ax.annotate(
+            f"{y:.1f}", (x, y), xytext=(0, 9), textcoords="offset points", ha="center", color="#0f5c57"
+        )
+    control = 100 * s["control"]["accuracy"]
+    ax.axhline(control, color="#a8a29e", ls="--", lw=1.4)
+    ax.text(max(shots), control - 0.25, f"same training time, no Saudi messages: {control:.1f}", ha="right", va="top", color="#57534e", fontsize=9)  # fmt: skip
+    ax.set_xticks(shots)
+    ax.set_ylim(min(control, *acc) - 2, max(acc) + 2)
     ax.set_xlabel("Labelled Saudi messages per intent")
-    ax.set_ylabel("Accuracy, %")
+    ax.set_ylabel("Accuracy on unseen Saudi messages, %")
     style(ax)
     fig.tight_layout()
     fig.savefig(data.ROOT / "docs" / "saudi_curve.png")

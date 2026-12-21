@@ -1,0 +1,84 @@
+{
+ "model": "qwen-lora",
+ "base": "Qwen/Qwen3-0.6B",
+ "seed": 0,
+ "training": {
+  "history": [
+   {
+    "epoch": 1,
+    "loss": 1.4848,
+    "val_accuracy": 0.8351
+   },
+   {
+    "epoch": 2,
+    "loss": 0.2799,
+    "val_accuracy": 0.861
+   },
+   {
+    "epoch": 3,
+    "loss": 0.061,
+    "val_accuracy": 0.8764
+   }
+  ],
+  "minutes": 43.8,
+  "trainable_parameters": 4666368,
+  "parameters": 600795136,
+  "peak_vram_gb": 3.44
+ },
+ "tests": {
+  "val": {
+   "n": 2395,
+   "accuracy": 0.8764,
+   "accuracy_95": [
+    0.8632,
+    0.8902
+   ],
+   "macro_f1": 0.8714
+  },
+  "msa": {
+   "n": 3562,
+   "accuracy": 0.8827,
+   "accuracy_95": [
+    0.873,
+    0.8932
+   ],
+   "macro_f1": 0.8818
+  },
+  "palestinian": {
+   "n": 3805,
+   "accuracy": 0.8399,
+   "accuracy_95": [
+    0.829,
+    0.8518
+   ],
+   "macro_f1": 0.8359
+  },
+  "saudi": {
+   "n": 3530,
+   "accuracy": 0.7371,
+   "accuracy_95": [
+    0.7245,
+    0.7513
+   ],
+   "macro_f1": 0.7338
+  },
+  "moroccan": {
+   "n": 3231,
+   "accuracy": 0.6165,
+   "accuracy_95": [
+    0.5997,
+    0.6343
+   ],
+   "macro_f1": 0.6076
+  },
+  "tunisian": {
+   "n": 899,
+   "accuracy": 0.4127,
+   "accuracy_95": [
+    0.3782,
+    0.4467
+   ],
+   "macro_f1": 0.4724
+  }
+ }
+}

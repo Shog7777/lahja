@@ -8,6 +8,7 @@ import shutil
 import time
 
 import numpy as np
+import pandas as pd
 import torch
 from onnxruntime.quantization import QuantType, quantize_dynamic
 from transformers import AutoModelForSequenceClassification
@@ -48,7 +49,7 @@ def main() -> None:
         opset_version=17,
         dynamo=False,
     )
-    quantize_dynamic(full, out / "model.onnx", weight_type=QuantType.QInt8)
+    quantize_dynamic(full, out / "model.onnx", weight_type=QuantType.QInt8, per_channel=True)
     threshold = json.loads(
         (data.ROOT / "results" / "review_threshold_camelbert.json").read_text(encoding="utf-8")
     )
@@ -58,9 +59,12 @@ def main() -> None:
 
     frames, _ = data.load()
     clf, report = Classifier(out), {}
-    trained = json.loads((data.ROOT / "results" / "camelbert.json").read_text(encoding="utf-8"))["tests"]
+    # Written by train.py in the same row order as `frames`.
+    before = pd.read_csv(data.ROOT / "results" / "camelbert_predictions.csv")
     for name in ("msa", "saudi"):
         rows = frames[name].sample(SAMPLE, random_state=0)
+        old = before[before["split"] == name].reset_index(drop=True).loc[rows.index]
+        assert (old["label"].to_numpy() == rows["label"].to_numpy()).all()
         texts = rows["text"].tolist()
         guess = [
             labels[i] for k in range(0, SAMPLE, 50) for i in clf.probabilities(texts[k : k + 50]).argmax(1)
@@ -68,7 +72,7 @@ def main() -> None:
         report[name] = {
             "sample": SAMPLE,
             "int8_accuracy": round(float(np.mean(np.array(guess) == rows["label"].to_numpy())), 4),
-            "full_accuracy_all_rows": trained[name]["accuracy"],
+            "original_accuracy": round(float((old["label"] == old["predicted"]).mean()), 4),
         }
     clf(["تجربة"])
     times = []

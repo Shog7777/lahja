@@ -1,0 +1,89 @@
+{
+ "model": "camelbert",
+ "base": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+ "seed": 2,
+ "training": {
+  "history": [
+   {
+    "epoch": 1,
+    "loss": 2.1586,
+    "val_accuracy": 0.8355
+   },
+   {
+    "epoch": 2,
+    "loss": 0.4436,
+    "val_accuracy": 0.8864
+   },
+   {
+    "epoch": 3,
+    "loss": 0.1904,
+    "val_accuracy": 0.8898
+   },
+   {
+    "epoch": 4,
+    "loss": 0.0969,
+    "val_accuracy": 0.8914
+   }
+  ],
+  "minutes": 6.7,
+  "trainable_parameters": 109140557,
+  "parameters": 109140557,
+  "peak_vram_gb": 2.41
+ },
+ "tests": {
+  "val": {
+   "n": 2395,
+   "accuracy": 0.8914,
+   "accuracy_95": [
+    0.8793,
+    0.9035
+   ],
+   "macro_f1": 0.891
+  },
+  "msa": {
+   "n": 3562,
+   "accuracy": 0.9107,
+   "accuracy_95": [
+    0.9006,
+    0.9197
+   ],
+   "macro_f1": 0.9103
+  },
+  "palestinian": {
+   "n": 3805,
+   "accuracy": 0.888,
+   "accuracy_95": [
+    0.8784,
+    0.8974
+   ],
+   "macro_f1": 0.8844
+  },
+  "saudi": {
+   "n": 3530,
+   "accuracy": 0.811,
+   "accuracy_95": [
+    0.7984,
+    0.8235
+   ],
+   "macro_f1": 0.8089
+  },
+  "moroccan": {
+   "n": 3231,
+   "accuracy": 0.7153,
+   "accuracy_95": [
+    0.6999,
+    0.7331
+   ],
+   "macro_f1": 0.7092
+  },
+  "tunisian": {
+   "n": 899,
+   "accuracy": 0.4672,
+   "accuracy_95": [
+    0.436,
+    0.5017
+   ],
+   "macro_f1": 0.5343
+  }
+ }
+}
