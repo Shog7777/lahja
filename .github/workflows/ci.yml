@@ -19,3 +19,14 @@ jobs:
       - run: ruff format --check .
       - run: pytest -q
       - run: docker build -t lahja .
+      - name: Released model answers through the container
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --pattern lahja-onnx.zip
+          unzip -q lahja-onnx.zip -d model
+          docker run -d -p 8000:8000 -v "$PWD/model:/model:ro" lahja
+          curl -sf --retry 20 --retry-delay 1 --retry-all-errors localhost:8000/health
+          curl -sf localhost:8000/predict -H "Content-Type: application/json" \
+            -d '{"texts": ["وين بطاقتي؟ طلبتها من اسبوع وما وصلت"]}' | tee reply.json
+          grep -q '"intent":"وصول البطاقة"' reply.json

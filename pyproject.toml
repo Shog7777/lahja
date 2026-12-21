@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Shouq Alalawi" }]
-dependencies = ["fastapi>=0.115", "numpy>=1.26", "onnxruntime>=1.18", "pydantic>=2.7", "tokenizers>=0.20", "uvicorn>=0.30"]
+dependencies = ["fastapi>=0.115", "numpy>=1.26", "onnxruntime>=1.18", "pydantic>=2.7", "tokenizers>=0.20,<1", "uvicorn>=0.30"]
 
 [project.optional-dependencies]
 data = ["pandas>=2.2", "scikit-learn>=1.5"]
