@@ -1,0 +1,33 @@
+[project]
+name = "lahja"
+version = "1.0.0"
+description = "Arabic customer-intent classification across dialects: fine-tuned BERT, LoRA LLM and baselines"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Shouq Alalwi" }]
+dependencies = ["fastapi>=0.115", "numpy>=1.26", "onnxruntime>=1.18", "pydantic>=2.7", "tokenizers>=0.20", "uvicorn>=0.30"]
+
+[project.optional-dependencies]
+data = ["pandas>=2.2", "scikit-learn>=1.5"]
+train = ["accelerate>=1.0", "httpx>=0.27", "lahja[data]", "matplotlib>=3.9", "onnx>=1.16", "peft>=0.15", "torch>=2.4", "transformers>=4.56"]
+dev = ["httpx>=0.27", "lahja[data]", "pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lahja"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]

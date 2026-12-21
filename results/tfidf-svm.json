@@ -1,0 +1,60 @@
+{
+ "model": "tfidf-svm",
+ "minutes": 0.35,
+ "tests": {
+  "val": {
+   "n": 2395,
+   "accuracy": 0.8877,
+   "accuracy_95": [
+    0.8764,
+    0.8996
+   ],
+   "macro_f1": 0.885
+  },
+  "msa": {
+   "n": 3562,
+   "accuracy": 0.8784,
+   "accuracy_95": [
+    0.8679,
+    0.8883
+   ],
+   "macro_f1": 0.8775
+  },
+  "palestinian": {
+   "n": 3805,
+   "accuracy": 0.8586,
+   "accuracy_95": [
+    0.8477,
+    0.8687
+   ],
+   "macro_f1": 0.8533
+  },
+  "saudi": {
+   "n": 3530,
+   "accuracy": 0.7289,
+   "accuracy_95": [
+    0.7137,
+    0.7421
+   ],
+   "macro_f1": 0.7225
+  },
+  "moroccan": {
+   "n": 3231,
+   "accuracy": 0.619,
+   "accuracy_95": [
+    0.6032,
+    0.6387
+   ],
+   "macro_f1": 0.6082
+  },
+  "tunisian": {
+   "n": 899,
+   "accuracy": 0.4416,
+   "accuracy_95": [
+    0.4099,
+    0.475
+   ],
+   "macro_f1": 0.4873
+  }
+ }
+}

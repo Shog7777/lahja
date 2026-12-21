@@ -1,0 +1,56 @@
+{
+ "model": "qwen3-4b-zero-shot",
+ "sample_per_test": 250,
+ "tests": {
+  "msa": {
+   "n": 250,
+   "accuracy": 0.452,
+   "accuracy_95": [
+    0.396,
+    0.512
+   ],
+   "macro_f1": 0.395,
+   "seconds_per_message": 0.77
+  },
+  "palestinian": {
+   "n": 250,
+   "accuracy": 0.344,
+   "accuracy_95": [
+    0.2819,
+    0.3981
+   ],
+   "macro_f1": 0.3174,
+   "seconds_per_message": 0.76
+  },
+  "saudi": {
+   "n": 250,
+   "accuracy": 0.404,
+   "accuracy_95": [
+    0.3419,
+    0.464
+   ],
+   "macro_f1": 0.3637,
+   "seconds_per_message": 0.73
+  },
+  "moroccan": {
+   "n": 250,
+   "accuracy": 0.312,
+   "accuracy_95": [
+    0.252,
+    0.36
+   ],
+   "macro_f1": 0.3201,
+   "seconds_per_message": 0.72
+  },
+  "tunisian": {
+   "n": 250,
+   "accuracy": 0.372,
+   "accuracy_95": [
+    0.316,
+    0.428
+   ],
+   "macro_f1": 0.4156,
+   "seconds_per_message": 0.78
+  }
+ }
+}

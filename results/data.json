@@ -1,0 +1,53 @@
+{
+ "train": {
+  "rows": 21559,
+  "repeated": 10,
+  "also_in_train": 0,
+  "kept": 21549
+ },
+ "val": {
+  "rows": 2464,
+  "repeated": 0,
+  "also_in_train": 1,
+  "kept": 2463
+ },
+ "msa": {
+  "rows": 3574,
+  "repeated": 1,
+  "also_in_train": 10,
+  "kept": 3563
+ },
+ "palestinian": {
+  "rows": 3807,
+  "repeated": 1,
+  "also_in_train": 1,
+  "kept": 3805
+ },
+ "saudi": {
+  "rows": 3580,
+  "repeated": 47,
+  "also_in_train": 3,
+  "kept": 3530
+ },
+ "moroccan": {
+  "rows": 3574,
+  "repeated": 341,
+  "also_in_train": 2,
+  "kept": 3231
+ },
+ "tunisian": {
+  "rows": 999,
+  "repeated": 100,
+  "also_in_train": 0,
+  "kept": 899
+ },
+ "intents": 77,
+ "share_of_source_questions_also_in_train": {
+  "val": 0.9662,
+  "msa": 0.0039
+ },
+ "our_split": {
+  "train": 21617,
+  "val": 2395
+ }
+}
